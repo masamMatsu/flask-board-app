@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <title>日本語感情分析</title>
+</head>
+<body>
+    <h1>日本語の文章の感情分析</h1>
+    <form method="POST">
+        <textarea id="textInput" name="text" rows="5" cols="50" placeholder="ここに文章を入力してください">{{ request.form.text }}</textarea>
+        <button type="submit">分析する</button>
+        <button type="button" onclick="clearText()">クリア</button>
+    </form>
+
+
+    {% if result %}
+        <h2>分析結果</h2>
+        <p>感情: <strong>{{ result.label }}</strong></p>
+        <p>スコア: {{ result.score }}</p>
+    {% endif %}
+
+    <h2>分析履歴</h2>
+    <form method="POST" action="/delete" onsubmit="return confirm('本当に履歴を削除しますか？');">
+        <button type="submit">履歴をすべて削除</button>
+    </form>
+    <table border="1">
+        <tr>
+            <th>日時</th>
+            <th>文章</th>
+            <th>感情</th>
+            <th>スコア</th>
+            <th>操作</th>
+        </tr>
+        {% for row in history %}
+        <tr>
+            <td>{{ row[1] }}</td>
+            <td>{{ row[2] }}</td>
+            <td>{{ row[3] }}</td>
+            <td>{{ row[4] }}</td>
+            <td>
+                <form method="POST" action="/delete/{{ row[0] }}" onsubmit="return confirm('この履歴を削除しますか？');">
+                    <button type="submit">削除</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+    <script>
+    function clearText() {
+        document.getElementById("textInput").value = "";
+    }
+    </script>
+
+</body>
+</html>
