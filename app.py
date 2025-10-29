@@ -1,28 +1,18 @@
 from flask import Flask, render_template, request, redirect, url_for
-from transformers import pipeline
-from sentiment_db import SentimentDB  # ← クラスを別ファイルに分けた
+from board_db import BoardDB  # ← クラスを別ファイルに分けた
 
 app = Flask(__name__)
-db = SentimentDB()
-
-classifier = pipeline(
-    "sentiment-analysis",
-    model="koheiduck/bert-japanese-finetuned-sentiment",
-    tokenizer="koheiduck/bert-japanese-finetuned-sentiment"
-)
+db = BoardDB()
 
 @app.route("/", methods=["GET", "POST"])
 def index():
     result = None
     if request.method == "POST":
         text = request.form["text"]
-        analysis = classifier(text)[0]
         result = {
-            "text": text,
-            "label": analysis["label"],
-            "score": round(analysis["score"], 2)
+            "text": text
         }
-        db.save(text, result["label"], result["score"])
+        db.save(text)
     history = db.fetch_all()
     return render_template("index.html", result=result, history=history)
 

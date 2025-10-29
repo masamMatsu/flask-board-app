@@ -1,6 +1,6 @@
 import sqlite3
 
-conn = sqlite3.connect("sentiment.db")
+conn = sqlite3.connect("board.db")
 c = conn.cursor()
 
 # テーブル作成
@@ -8,9 +8,7 @@ c.execute("""
 CREATE TABLE IF NOT EXISTS history (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
     created_at TEXT,
-    text TEXT,
-    label TEXT,
-    score REAL
+    text TEXT
 )
 """)
 

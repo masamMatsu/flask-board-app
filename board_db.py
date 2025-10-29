@@ -1,20 +1,20 @@
 import sqlite3
 from datetime import datetime
 
-class SentimentDB:
-    def __init__(self, db_path="sentiment.db"):
+class BoardDB:
+    def __init__(self, db_path="board.db"):
         self.db_path = db_path
 
     def _connect(self):
         return sqlite3.connect(self.db_path)
 
-    def save(self, text, label, score):
+    def save(self, text):
         conn = self._connect()
         c = conn.cursor()
         c.execute("""
-            INSERT INTO history (created_at, text, label, score)
-            VALUES (?, ?, ?, ?)
-        """, (datetime.now().strftime("%Y-%m-%d %H:%M:%S"), text, label, score))
+            INSERT INTO history (created_at, text)
+            VALUES (?, ?)
+        """, (datetime.now().strftime("%Y-%m-%d %H:%M:%S"), text))
         conn.commit()
         conn.close()
 
@@ -22,7 +22,7 @@ class SentimentDB:
         conn = self._connect()
         c = conn.cursor()
         c.execute("""
-            SELECT id, created_at, text, label, score
+            SELECT id, created_at, text
             FROM history
             ORDER BY id DESC
         """)
